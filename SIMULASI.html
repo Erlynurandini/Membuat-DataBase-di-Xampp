@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Tutorial Database</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f5ebe0; /* Ubah ke krem coklat */
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(to right, #8b5e3c, #a47148); /* Ubah ke gradien coklat */
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* CONTAINER */
+.container {
+    width: 80%;
+    margin: 30px auto;
+}
+
+/* CARD */
+.card {
+    background-color: #8b5e3c; /* Ubah ke coklat gelap */
+    color: white;
+    padding: 18px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.card:hover {
+    background-color: #a47148; /* Ubah ke coklat terang */
+}
+
+.icon {
+    width: 50px;
+}
+
+/* ACCORDION */
+.content {
+    max-height: 0;
+    overflow: hidden;
+    background-color: #fff;
+    border-left: 5px solid #8b5e3c;
+    border-radius: 0 0 12px 12px;
+    transition: max-height 0.5s ease;
+    padding: 0 20px;
+}
+
+.content-inner {
+    padding: 20px 0;
+}
+
+/* BUTTON */
+button {
+    background-color: #8b5e3c;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #a47148;
+}
+
+/* HALAMAN TUTORIAL */
+#tutorialPage {
+    display: none;
+    background-color: #f5ebe0;
+    min-height: 100vh;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.tutorial-container {
+    width: 80%;
+    margin: 30px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+/* HALAMAN TUTORIAL 2 UNTUK NO 2 */
+#tutorialPage2 {
+    display: none;
+    background-color: #f5ebe0;
+    min-height: 100vh;
+    animation: fadeIn 0.4s ease;
+}
+
+.tutorial-container2 {
+    width: 80%;
+    margin: 30px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+/* HALAMAN TUTORIAL 3 UNTUK NO 3 */
+#tutorialPage3 {
+    display: none;
+    background-color: #f5ebe0;
+    min-height: 100vh;
+    animation: fadeIn 0.4s ease;
+}
+
+.tutorial-container3 {
+    width: 80%;
+    margin: 30px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+/* HALAMAN TUTORIAL 4 UNTUK NO 4 */
+#tutorialPage4 {
+    display: none;
+    background-color: #f5ebe0;
+    min-height: 100vh;
+    animation: fadeIn 0.4s ease;
+}
+
+.tutorial-container4 {
+    width: 80%;
+    margin: 30px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+/* BUBBLE STEPS */
+.steps {
+    list-style: none;
+    padding: 0;
+}
+
+.steps li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    background: #fff7f0;
+    padding: 12px 15px;
+    border-radius: 50px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    cursor: pointer; /* Tambahkan cursor pointer untuk interaksi */
+}
+
+.steps li:hover {
+    transform: scale(1.03);
+}
+
+.bubble {
+    width: 40px;
+    height: 40px;
+    background: #8b5e3c;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+/* SUB CONTENT UNTUK BUBBLE (Opsional, jika ingin toggle) */
+.sub-content {
+    max-height: 0;
+    overflow: hidden;
+    background-color: #fff;
+    border-left: 5px solid #8b5e3c;
+    border-radius: 0 0 12px 12px;
+    transition: max-height 0.5s ease;
+    padding: 0 20px;
+    margin-left: 55px; /* Sesuaikan dengan posisi bubble */
+}
+
+.sub-content-inner {
+    padding: 20px 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HALAMAN UTAMA -->
+<div id="mainPage">
+
+<header>
+<h1>Langkah-Langkah Membuat Database</h1>
+</header>
+
+<div class="container">
+
+<div class="card">
+<img src="ilustrasi - Diedit.png" class="icon">
+<span>1.Jalankan XAMPP & Buka PHPMyAdmin</span>
+</div>
+<div class="content">
+<div class="content-inner">
+Download XAMPP lalu aktifkan Apache & MySQL.
+<br><br>
+<button onclick="openTutorial(event)">Lihat Tutorial Lengkap</button>
+</div>
+</div>
+
+<div class="card">
+<img src="ilustrasi - Diedit.png" class="icon">
+<span>2.Buat database baru</span>
+</div>
+<div class="content">
+<div class="content-inner">
+Buka PHPMyAdmin
+<br><br>
+<button onclick="openTutorial2(event)">Lihat Tutorial Lengkap</button>
+</div>
+</div>
+
+<div class="card">
+<img src="ilustrasi - Diedit.png" class="icon">
+<span>3.Membuat tabel di dalam database</span>
+</div>
+<div class="content">
+<div class="content-inner">
+Buat database baru
+<br><br>
+<button onclick="openTutorial3(event)">Lihat Tutorial Lengkap</button>
+</div>
+</div>
+
+<div class="card">
+<img src="ilustrasi - Diedit.png" class="icon">
+<span>4.Menyimpan & Mengisi data </span>
+</div>
+<div class="content">
+<div class="content-inner">
+Membuat Tabel di dalam database
+<br><br>
+<button onclick="openTutorial4(event)">Lihat Tutorial Lengkap</button>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- HALAMAN TUTORIAL UNTUK NO 1 -->
+<div id="tutorialPage">
+
+<header>
+<h1>Tutorial Install Database</h1>
+</header>
+
+<div class="tutorial-container">
+
+<h3>Langkah-langkah:</h3>
+
+<ul class="steps">
+<li>
+<div class="bubble">1.</div>
+Download XAMPP
+</li>
+
+<li>
+<div class="bubble">2.</div>
+Install seperti biasa
+</li>
+
+<li>
+<div class="bubble">3.</div>
+Aktifkan Apache & MySQL
+</li>
+</ul>
+
+<br>
+<button onclick="backToMain()">⬅ Kembali</button>
+
+</div>
+</div>
+
+<!-- HALAMAN TUTORIAL UNTUK NO 2 -->
+<div id="tutorialPage2">
+
+<header>
+<h1>Tutorial Membuat Database</h1>
+</header>
+
+<div class="tutorial-container2">
+
+<h3>Langkah-langkah:</h3>
+
+<ul class="steps">
+<li onclick="toggleBubble(this)">
+<div class="bubble">1.</div>
+<span>Setelah terarah ke Admin MySQL, akan muncul PHPMyAdmin</span>
+<div class="sub-content">
+<div class="sub-content-inner">
+Akses http://localhost/phpmyadmin di browser untuk masuk ke PHPMyAdmin.
+</div>
+</div>
+</li>
+
+<li onclick="toggleBubble(this)">
+<div class="bubble">2.</div>
+<span>Klik Tombol "New" untuk membuat database baru</span>
+<div class="sub-content">
+<div class="sub-content-inner">
+Di halaman utama phpMyAdmin, klik tombol "New" untuk memulai pembuatan database.
+</div>
+</div>
+</li>
+
+<li onclick="toggleBubble(this)">
+<div class="bubble">3.</div>
+<span>Masukkan nama database</span>
+<div class="sub-content">
+<div class="sub-content-inner">
+Masukkan nama database yang diinginkan di kolom "Database name", misalnya "myproject_db".
+</div>
+</div>
+</li>
+
+<li onclick="toggleBubble(this)">
+<div class="bubble">4.</div>
+<span>Tekan Create</span>
+<div class="sub-content">
+<div class="sub-content-inner">
+Klik tombol "Create" untuk menyelesaikan pembuatan database. Database baru akan muncul di sidebar.
+</div>
+</div>
+</li>
+</ul>
+
+<br>
+<button onclick="backToMainFromTutorial2()">⬅ Kembali</button>
+
+</div>
+</div>
+
+<!-- HALAMAN TUTORIAL UNTUK NO 3 -->
+<div id="tutorialPage3">
+
+<header>
+<h1>Tutorial Buat Tabel</h1>
+</header>
+
+<div class="tutorial-container3">
+
+<h3>Langkah-langkah:</h3>
+
+<ul class="steps">
+<li onclick="toggleBubble(this)">
+<div class="bubble">1.</div>
+<span>Dinsini kita tinggal mengisi name dari table tersebut dan number off columns (tergantung kolom apa yang kalian  butuhkan) </span>
+<div class="sub-content">
+<div class="sub-content-inner">
+Dari sidebar kiri, klik nama database yang sudah dibuat.
+</div>
+</div>
+</li>
+
+<li onclick="toggleBubble(this)">
+<div class="bubble">2.</div>
+<span> Lalu klik "GO"</span>
+<div class="sub-content">
+<div class="sub-content-inner">
+Di halaman database, klik "Create table" untuk memulai pembuatan tabel.
+</div>
+</div>
+</li>
+
+<li onclick="toggleBubble(this)">
+<div class="bubble">3.</div>
+<span>Setelah itu kalian bisa field-field untuk tabel tersebut( Contoh tabel siswa/i berisi Nama_Siswa, Kelas, Jurusan, Alamat)</span>
+<div class="sub-content">
+<div class="sub-content-inner">
+Masukkan nama tabel (misalnya "users") dan jumlah kolom (misalnya 3).
+</div>
+</div>
+</li>
+
+<li onclick="toggleBubble(this)">
+<div class="bubble">4.</div>
+<span>Untuk typenya kalian dapat menggunakan vanchar</span>
+<div class="sub-content">
+<div class="sub-content-inner">
+Untuk setiap kolom, isi Name, Type, Length, dll. Klik "Save" untuk membuat tabel.
+</div>
+</div>
+</li>
+</ul>
+
+<br>
+<button onclick="backToMainFromTutorial3()">⬅ Kembali</button>
+
+</div>
+</div>
+
+<!-- HALAMAN TUTORIAL UNTUK NO 4 -->
+<div id="tutorialPage4">
+
+<header>
+<h1>Tutorial Masukkan Data</h1>
+</header>
+
+<div class="tutorial-container4">
+
+<h3>Langkah-langkah:</h3>
+
+<ul class="steps">
+<li onclick="toggleBubble(this)">
+<div class="bubble">1.</div>
+<span>Setelah itu tekan tombol save, lalu klik tabel yang sudah dibuat.</span>
+<div class="sub-content">
+<div class="sub-content-inner">
+Dari sidebar, klik nama tabel yang sudah dibuat.
+</div>
+</div>
+</li>
+
+<li onclick="toggleBubble(this)">
+<div class="bubble">2.</div>
+<span>Kalian bisa memilih tampilannya.</span>
+<div class="sub-content">
+<div class="sub-content-inner">
+Di menu atas, klik tab "Insert" untuk memasukkan data.
+</div>
+</div>
+</li>
+
+<li onclick="toggleBubble(this)">
+<div class="bubble">3.</div>
+<span>Kalian bisa coba insert kan data untuk mengisi data pada tabel,</span>
+<div class="sub-content">
+<div class="sub-content-inner">
+Isi nilai untuk setiap kolom sesuai tipe data (misalnya nama, email).
+</div>
+</div>
+</li>
+
+<li onclick="toggleBubble(this)">
+<div class="bubble">4.</div>
+<span>Lalu klik save, cek di browser dan akan tampil data yang kalian sudah masukkan</span>
+<div class="sub-content">
+<div class="sub-content-inner">
+Klik tombol "Go" untuk menyimpan data ke tabel.
+</div>
+</div>
+</li>
+</ul>
+
+<br>
+<button onclick="backToMainFromTutorial4()">⬅ Kembali</button>
+
+</div>
+</div>
+
+<script>
+const cards = document.querySelectorAll(".card");
+
+cards.forEach(card => {
+    card.addEventListener("click", function() {
+
+        const contents = document.querySelectorAll(".content");
+        const allCards = document.querySelectorAll(".card");
+
+        contents.forEach(content => content.style.maxHeight = null);
+        allCards.forEach(c => c.classList.remove("active"));
+
+        const content = this.nextElementSibling;
+        if (!content.style.maxHeight) {
+            content.style.maxHeight = content.scrollHeight + "px";
+        }
+    });
+});
+
+function openTutorial(event) {
+    event.stopPropagation();
+    document.getElementById("mainPage").style.display = "none";
+    document.getElementById("tutorialPage").style.display = "block";
+}
+
+function openTutorial2(event) {
+    event.stopPropagation();
+    document.getElementById("mainPage").style.display = "none";
+    document.getElementById("tutorialPage2").style.display = "block";
+}
+
+function openTutorial3(event) {
+    event.stopPropagation();
+    document.getElementById("mainPage").style.display = "none";
+    document.getElementById("tutorialPage3").style.display = "block";
+}
+
+function openTutorial4(event) {
+    event.stopPropagation();
+    document.getElementById("mainPage").style.display = "none";
+    document.getElementById("tutorialPage4").style.display = "block";
+}
+
+function backToMain() {
+    document.getElementById("tutorialPage").style.display = "none";
+    document.getElementById("mainPage").style.display = "block";
+}
+
+function backToMainFromTutorial2() {
+    document.getElementById("tutorialPage2").style.display = "none";
+    document.getElementById("mainPage").style.display = "block";
+}
+
+function backToMainFromTutorial3() {
+    document.getElementById("tutorialPage3").style.display = "none";
+    document.getElementById("mainPage").style.display = "block";
+}
+
+function backToMainFromTutorial4() {
+    document.getElementById("tutorialPage4").style.display = "none";
+    document.getElementById("mainPage").style.display = "block";
+}
+
+// Fungsi baru untuk toggle bubble (opsional, jika ingin isi bubble bisa diklik untuk expand)
+function toggleBubble(li) {
+    const subContent = li.querySelector('.sub-content');
+    if (subContent.style.maxHeight) {
+        subContent.style.maxHeight = null;
+    } else {
+        subContent.style.maxHeight = subContent.scrollHeight + "px";
+    }
+}
+</script>
+
+</body>
+</html>
